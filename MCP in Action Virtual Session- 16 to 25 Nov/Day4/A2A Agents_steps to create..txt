@@ -1,0 +1,63 @@
+A2A Agents
+------------
+1. Create Entity with Data Fabric. Check duplicate schema Data fabric and fill details.
+2. Go to Studio, Select Agents.
+3. Create Autonomous agent fist - Define inputs as Query, define Outputs as Response and datatype as object. because we are data into json object form.
+4. For context grounding, Add select content as your data fabric which created earlier.
+5. Enter your system Prompt - what type of agent it is, what is required from it, and in what form?, User prompt as Query.
+6. Run it and check result in output pane. Deploy it as we require it in second conversational agent.
+7. Now, create conversational agent.
+8. Here we already have a existing agent with us, so we only require system agent. 
+9. Need to add tools - 1. Our agent that we build, 2. our mail box.
+10. Now, Our payroll agent is ready where we can chat and ask about discrepancy if we have any. Based on it, agent will ask to raise ticket or escalate. 
+11. based on our choice, it will send detail on mail whichever tool has been chosen to send mail in build.
+12. Now go it agents, there will get agent app which has been build by us. Now, will show as app where we can chat with agent by click on chat option in right top.
+13. Now, give same prompt it him.
+14. it will give results and ask for raise request or escalate.
+15. Now, create token by clicking on your profile on top right.
+16. Create personalise token to expose/post URL to postman where it require to mention - Authorization- bear token which you have created in UiPath (personal token) and 2nd - headers - accept, content type, 3. Body- where require to mention customise code for call.
+17. Run this first Post call- get employee details as results with total and actual hours. From output of this call we will require context ID to copy into 2nd Call where will raise ticket or incident.
+18. create 2nd call in connection where we require same details but here will get email based on context of user mentioned in last call.
+19. Email will get generated with incident or escalation selected by user.
+20. Go to Postman URL, there you need to create 2 calls.
+21. First call, paste copied URL in "HTTP" Post link bar. 
+22. Select Authorization as Bearer token, paste your personalised token that you have created in UiPath - Preferences option.
+23. Add Headers - key - accept and Value - application/json, content type- Key, value - application/json.
+24. In Body, add json string with method - message/send
+25. Click on Send button, then you get Response of call as details of employee along with Total and Actual hours.
+26. Now till here, you need to follow steps from 20-25 for second call. 
+27. From Response of First call, you have to copy "contextID" and paste in second call in value of "TaskId" and "contextId".
+28. Now, your second call ready as it will retrieve details from first calla and perform action based on choice taken by User or action that you will mention in second call.
+29. That means, If you mention "Raise a ticket" action in "text" value.
+30. Now, You will get mail of text action mention in json string.
+
+"Happy Learning!!"
+
+---------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tell me the total and actual hours for mohinigalhotra@gmail.com.
+
+rt_376C5F50FDAFBF669AE25A264B16668142523395FCBC2B87301290961998AFB6-1
+
+https://cloud.uipath.com/Mohinig/Mohinig/agenthub_/a2a/b7923949-f8b1-4622-a404-c62f17598c2f/443263
+------------------------------------------------------------------------------------------------------------
+
+
+
+
